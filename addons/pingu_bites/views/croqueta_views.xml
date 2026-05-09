@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Vista lista -->
+    <record id="view_croqueta_list" model="ir.ui.view">
+        <field name="name">pingu.croqueta.list</field>
+        <field name="model">pingu.croqueta</field>
+        <field name="arch" type="xml">
+            <tree string="Croquetas">
+                <field name="name"/>
+                <field name="sabor"/>
+                <field name="peso_gr"/>
+                <field name="precio"/>
+                <field name="num_alergenos"/>
+                <field name="activa"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- Vista kanban -->
+    <record id="view_croqueta_kanban" model="ir.ui.view">
+        <field name="name">pingu.croqueta.kanban</field>
+        <field name="model">pingu.croqueta</field>
+        <field name="arch" type="xml">
+            <kanban>
+                <field name="name"/>
+                <field name="sabor"/>
+                <field name="precio"/>
+                <field name="activa"/>
+                <templates>
+                    <t t-name="card">
+                        <div class="oe_kanban_global_click">
+                            <strong><field name="name"/></strong>
+                            <div>Sabor: <field name="sabor"/></div>
+                            <div>Precio: <field name="precio"/>€</div>
+                            <div>
+                                <field name="activa" widget="boolean_toggle"/>
+                                Disponible
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <!-- Vista formulario -->
+    <record id="view_croqueta_form" model="ir.ui.view">
+        <field name="name">pingu.croqueta.form</field>
+        <field name="model">pingu.croqueta</field>
+        <field name="arch" type="xml">
+            <form string="Croqueta">
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="name"/></h1>
+                    </div>
+                    <group>
+                        <group string="Información general">
+                            <field name="sabor"/>
+                            <field name="peso_gr"/>
+                            <field name="precio"/>
+                            <field name="activa"/>
+                        </group>
+                        <group string="Alérgenos">
+                            <field name="alergia_ids" widget="many2many_tags"/>
+                            <field name="num_alergenos"/>
+                        </group>
+                    </group>
+                    <group string="Descripción">
+                        <field name="descripcion" nolabel="1"
+                               options="{'rows': 6}"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Búsqueda con filtros -->
+    <record id="view_croqueta_search" model="ir.ui.view">
+        <field name="name">pingu.croqueta.search</field>
+        <field name="model">pingu.croqueta</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="sabor"/>
+                <filter string="Disponibles" name="activas"
+                        domain="[('activa','=',True)]"/>
+                <filter string="Sin alérgenos" name="sin_alergenos"
+                        domain="[('num_alergenos','=',0)]"/>
+                <group expand="0" string="Agrupar por">
+                    <filter string="Sabor" name="group_sabor"
+                            context="{'group_by': 'sabor'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- Acción -->
+    <record id="action_croqueta" model="ir.actions.act_window">
+        <field name="name">Croquetas</field>
+        <field name="res_model">pingu.croqueta</field>
+        <field name="view_mode">tree,kanban,form</field>
+        <field name="search_view_id" ref="view_croqueta_search"/>
+    </record>
+
+    <!-- Enlace menú -->
+    <menuitem id="menu_croquetas_item"
+              name="Croquetas"
+              parent="menu_croquetas"
+              action="action_croqueta"
+              sequence="10"/>
+
+</odoo>

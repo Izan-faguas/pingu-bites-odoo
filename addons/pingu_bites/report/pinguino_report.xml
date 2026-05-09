@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Acción del informe -->
+    <record id="action_report_pinguino" model="ir.actions.report">
+        <field name="name">Ficha de Pingüino</field>
+        <field name="model">pingu.pinguino</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">pingu_bites.report_pinguino_template</field>
+        <field name="report_file">pingu_bites.report_pinguino_template</field>
+        <field name="binding_model_id" ref="model_pingu_pinguino"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <!-- Plantilla QWeb -->
+    <template id="report_pinguino_template">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="pinguino">
+                <t t-call="web.external_layout">
+                    <div class="page">
+
+                        <h2 class="text-center">Ficha de Pingüino</h2>
+                        <hr/>
+
+                        <!-- Datos básicos -->
+                        <h4>Datos básicos</h4>
+                        <table class="table table-bordered">
+                            <tbody>
+                                <tr>
+                                    <td><strong>Nombre</strong></td>
+                                    <td><t t-esc="pinguino.name"/></td>
+                                    <td><strong>Especie</strong></td>
+                                    <td><t t-esc="pinguino.especie"/></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Edad</strong></td>
+                                    <td><t t-esc="pinguino.edad"/> años</td>
+                                    <td><strong>Peso</strong></td>
+                                    <td><t t-esc="pinguino.peso_kg"/> kg</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Email cuidador</strong></td>
+                                    <td colspan="3"><t t-esc="pinguino.email or 'Sin email'"/></td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                        <!-- Alergias -->
+                        <h4>Alergias</h4>
+                        <t t-if="pinguino.alergia_ids">
+                            <table class="table table-bordered">
+                                <thead>
+                                    <tr>
+                                        <th>Alergia</th>
+                                        <th>Gravedad</th>
+                                        <th>Descripción</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <t t-foreach="pinguino.alergia_ids" t-as="alergia">
+                                        <tr>
+                                            <td><t t-esc="alergia.name"/></td>
+                                            <td><t t-esc="alergia.gravedad"/></td>
+                                            <td><t t-esc="alergia.descripcion or ''"/></td>
+                                        </tr>
+                                    </t>
+                                </tbody>
+                            </table>
+                        </t>
+                        <t t-else="">
+                            <p><em>Sin alergias registradas.</em></p>
+                        </t>
+
+                        <!-- Croquetas aptas -->
+                        <h4>Croquetas aptas</h4>
+                        <t t-if="pinguino.croquetas_aptas">
+                            <table class="table table-bordered">
+                                <thead>
+                                    <tr>
+                                        <th>Nombre</th>
+                                        <th>Sabor</th>
+                                        <th>Peso (gr)</th>
+                                        <th>Precio (€)</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <t t-foreach="pinguino.croquetas_aptas" t-as="croqueta">
+                                        <tr>
+                                            <td><t t-esc="croqueta.name"/></td>
+                                            <td><t t-esc="croqueta.sabor"/></td>
+                                            <td><t t-esc="croqueta.peso_gr"/></td>
+                                            <td><t t-esc="croqueta.precio"/></td>
+                                        </tr>
+                                    </t>
+                                </tbody>
+                            </table>
+                        </t>
+                        <t t-else="">
+                            <p><em>No hay croquetas aptas para este pingüino.</em></p>
+                        </t>
+
+                        <!-- Pedidos -->
+                        <h4>Historial de pedidos</h4>
+                        <t t-if="pinguino.pedido_ids">
+                            <table class="table table-bordered">
+                                <thead>
+                                    <tr>
+                                        <th>Referencia</th>
+                                        <th>Croqueta</th>
+                                        <th>Cantidad</th>
+                                        <th>Fecha</th>
+                                        <th>Total (€)</th>
+                                        <th>Estado</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <t t-foreach="pinguino.pedido_ids" t-as="pedido">
+                                        <tr>
+                                            <td><t t-esc="pedido.name"/></td>
+                                            <td><t t-esc="pedido.croqueta_id.name"/></td>
+                                            <td><t t-esc="pedido.cantidad"/></td>
+                                            <td><t t-esc="pedido.fecha"/></td>
+                                            <td><t t-esc="pedido.total"/></td>
+                                            <td><t t-esc="pedido.estado"/></td>
+                                        </tr>
+                                    </t>
+                                </tbody>
+                            </table>
+                        </t>
+                        <t t-else="">
+                            <p><em>Sin pedidos registrados.</em></p>
+                        </t>
+
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+
+</odoo>

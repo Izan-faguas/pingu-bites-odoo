@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Herencia de la vista del contacto -->
+    <record id="view_partner_pingu_bites" model="ir.ui.view">
+        <field name="name">res.partner.form.pingu.bites</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            <!-- Añadimos pestaña nueva en el notebook del contacto -->
+            <notebook position="inside">
+                <page string="Pingu Bites" name="pingu_bites">
+                    <group>
+                        <field name="es_cuidador"/>
+                        <field name="num_pinguinos"/>
+                    </group>
+                    <field name="pinguino_ids">
+                        <tree>
+                            <field name="name"/>
+                            <field name="especie"/>
+                            <field name="edad"/>
+                            <field name="peso_kg"/>
+                            <field name="num_pedidos"/>
+                            <field name="alto_consumo"/>
+                        </tree>
+                    </field>
+                </page>
+            </notebook>
+        </field>
+    </record>
+
+</odoo>

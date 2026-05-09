@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Menú raíz -->
+    <menuitem id="menu_pingu_bites_root"
+              name="Pingu Bites"
+              sequence="10"/>
+
+    <!-- Submenús -->
+    <menuitem id="menu_pinguinos"
+              name="Pingüinos"
+              parent="menu_pingu_bites_root"
+              sequence="10"/>
+
+    <menuitem id="menu_croquetas"
+              name="Croquetas"
+              parent="menu_pingu_bites_root"
+              sequence="20"/>
+
+    <menuitem id="menu_alergias"
+              name="Alergias"
+              parent="menu_pingu_bites_root"
+              sequence="30"/>
+
+    <menuitem id="menu_pedidos"
+              name="Pedidos"
+              parent="menu_pingu_bites_root"
+              sequence="40"/>
+
+</odoo>

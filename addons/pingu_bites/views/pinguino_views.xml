@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Vista lista -->
+    <record id="view_pinguino_list" model="ir.ui.view">
+        <field name="name">pingu.pinguino.list</field>
+        <field name="model">pingu.pinguino</field>
+        <field name="arch" type="xml">
+            <tree string="Pingüinos" decoration-warning="alto_consumo == True">
+                <field name="name"/>
+                <field name="especie"/>
+                <field name="edad"/>
+                <field name="peso_kg"/>
+                <field name="cuidador_id"/>
+                <field name="num_alergias"/>
+                <field name="num_pedidos"/>
+                <field name="gasto_total"/>
+                <field name="alto_consumo"/>
+                <field name="activo"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- Vista formulario con notebook -->
+    <record id="view_pinguino_form" model="ir.ui.view">
+        <field name="name">pingu.pinguino.form</field>
+        <field name="model">pingu.pinguino</field>
+        <field name="arch" type="xml">
+            <form string="Pingüino">
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="name"/></h1>
+                    </div>
+                    <group>
+                        <group string="Datos básicos">
+                            <field name="especie"/>
+                            <field name="edad"/>
+                            <field name="peso_kg"/>
+                            <field name="num_alergias"/>
+                            <field name="num_pedidos"/>
+                            <field name="gasto_total"/>
+                            <field name="alto_consumo"/>
+                            <field name="activo"/>
+                        </group>
+                        <group string="Alergias">
+                            <field name="alergia_ids" widget="many2many_tags" nolabel="1"/>
+                        </group>
+                    </group>
+                    <group string="Cuidador">
+                        <field name="cuidador_id"/>
+                        <field name="cuidador_email"/>
+                        <field name="cuidador_telefono"/>
+                    </group>
+                    <notebook>
+                        <page string="Pedidos" name="pedidos">
+                            <field name="pedido_ids">
+                                <tree>
+                                    <field name="name"/>
+                                    <field name="croqueta_id"/>
+                                    <field name="cantidad"/>
+                                    <field name="fecha"/>
+                                    <field name="total"/>
+                                    <field name="estado"/>
+                                    <field name="apto"/>
+                                </tree>
+                            </field>
+                        </page>
+                        <page string="Croquetas aptas" name="croquetas_aptas">
+                            <field name="croquetas_aptas" nolabel="1">
+                                <tree>
+                                    <field name="name"/>
+                                    <field name="sabor"/>
+                                    <field name="precio"/>
+                                    <field name="peso_gr"/>
+                                </tree>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Búsqueda -->
+    <record id="view_pinguino_search" model="ir.ui.view">
+        <field name="name">pingu.pinguino.search</field>
+        <field name="model">pingu.pinguino</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="especie"/>
+                <field name="cuidador_id"/>
+                <filter string="Activos" name="activos"
+                        domain="[('activo','=',True)]"/>
+                <filter string="Con alergias" name="con_alergias"
+                        domain="[('alergia_ids','!=',False)]"/>
+                <group expand="0" string="Agrupar por">
+                    <filter string="Especie" name="group_especie"
+                            context="{'group_by': 'especie'}"/>
+                    <filter string="Cuidador" name="group_cuidador"
+                            context="{'group_by': 'cuidador_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- Acción -->
+    <record id="action_pinguino" model="ir.actions.act_window">
+        <field name="name">Pingüinos</field>
+        <field name="res_model">pingu.pinguino</field>
+        <field name="view_mode">tree,form,graph,pivot</field>
+        <field name="search_view_id" ref="view_pinguino_search"/>
+    </record>
+
+    <!-- Enlace menú -->
+    <menuitem id="menu_pinguinos_item"
+              name="Pingüinos"
+              parent="menu_pinguinos"
+              action="action_pinguino"
+              sequence="10"/>
+<!-- Vista gráfica -->
+    <record id="view_pinguino_graph" model="ir.ui.view">
+        <field name="name">pingu.pinguino.graph</field>
+        <field name="model">pingu.pinguino</field>
+        <field name="arch" type="xml">
+            <graph string="Pingüinos" type="bar">
+                <field name="especie" type="row"/>
+                <field name="num_pedidos" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <!-- Vista pivot -->
+    <record id="view_pinguino_pivot" model="ir.ui.view">
+        <field name="name">pingu.pinguino.pivot</field>
+        <field name="model">pingu.pinguino</field>
+        <field name="arch" type="xml">
+            <pivot string="Análisis de pingüinos">
+                <field name="especie" type="row"/>
+                <field name="num_pedidos" type="measure"/>
+                <field name="peso_kg" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+</odoo>

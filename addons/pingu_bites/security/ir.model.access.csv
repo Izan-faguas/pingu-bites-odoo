@@ -1,0 +1,5 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_pingu_alergia,access_pingu_alergia,model_pingu_alergia,,1,1,1,1
+access_pingu_croqueta,access_pingu_croqueta,model_pingu_croqueta,,1,1,1,1
+access_pingu_pinguino,access_pingu_pinguino,model_pingu_pinguino,,1,1,1,1
+access_pingu_pedido,access_pingu_pedido,model_pingu_pedido,,1,1,1,1

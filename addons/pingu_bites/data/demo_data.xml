@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Alergias -->
+    <record id="alergia_gluten" model="pingu.alergia">
+        <field name="name">Gluten</field>
+        <field name="gravedad">2</field>
+        <field name="descripcion">Intolerancia al gluten presente en cereales.</field>
+    </record>
+
+    <record id="alergia_crustaceos" model="pingu.alergia">
+        <field name="name">Crustáceos</field>
+        <field name="gravedad">3</field>
+        <field name="descripcion">Alergia grave a crustáceos como el krill.</field>
+    </record>
+
+    <record id="alergia_soja" model="pingu.alergia">
+        <field name="name">Soja</field>
+        <field name="gravedad">1</field>
+        <field name="descripcion">Leve intolerancia a derivados de la soja.</field>
+    </record>
+
+    <!-- Croquetas -->
+    <record id="croqueta_pescado_clasica" model="pingu.croqueta">
+        <field name="name">Clásica de Pescado</field>
+        <field name="sabor">pescado</field>
+        <field name="peso_gr">500</field>
+        <field name="precio">4.99</field>
+        <field name="descripcion">Nuestra croqueta estrella, elaborada con merluza fresca del Ártico.</field>
+        <field name="activa">True</field>
+    </record>
+
+    <record id="croqueta_krill_premium" model="pingu.croqueta">
+        <field name="name">Krill Premium</field>
+        <field name="sabor">krill</field>
+        <field name="peso_gr">300</field>
+        <field name="precio">7.50</field>
+        <field name="descripcion">Elaborada con krill antártico de primera calidad.</field>
+        <field name="activa">True</field>
+        <field name="alergia_ids" eval="[(4, ref('alergia_crustaceos'))]"/>
+    </record>
+
+    <record id="croqueta_calamar_mixta" model="pingu.croqueta">
+        <field name="name">Calamar Mixta</field>
+        <field name="sabor">mixto</field>
+        <field name="peso_gr">400</field>
+        <field name="precio">5.75</field>
+        <field name="descripcion">Mezcla de calamar y pescado blanco con toque de alga.</field>
+        <field name="activa">True</field>
+    </record>
+
+    <record id="croqueta_soja_vegana" model="pingu.croqueta">
+        <field name="name">Vegana de Soja</field>
+        <field name="sabor">mixto</field>
+        <field name="peso_gr">350</field>
+        <field name="precio">3.99</field>
+        <field name="descripcion">Opción vegana para pingüinos con dieta especial.</field>
+        <field name="activa">True</field>
+        <field name="alergia_ids" eval="[(4, ref('alergia_soja'))]"/>
+    </record>
+
+    <!-- Pingüinos -->
+    <record id="pinguino_paco" model="pingu.pinguino">
+        <field name="name">Paco</field>
+        <field name="especie">emperador</field>
+        <field name="edad">5</field>
+        <field name="peso_kg">23.5</field>
+        <field name="email">cuidador.paco@zoo.com</field>
+        <field name="activo">True</field>
+    </record>
+
+    <record id="pinguino_lola" model="pingu.pinguino">
+        <field name="name">Lola</field>
+        <field name="especie">africano</field>
+        <field name="edad">3</field>
+        <field name="peso_kg">3.2</field>
+        <field name="email">cuidador.lola@zoo.com</field>
+        <field name="activo">True</field>
+        <field name="alergia_ids" eval="[(4, ref('alergia_crustaceos'))]"/>
+    </record>
+
+    <record id="pinguino_tito" model="pingu.pinguino">
+        <field name="name">Tito</field>
+        <field name="especie">azul</field>
+        <field name="edad">7</field>
+        <field name="peso_kg">1.8</field>
+        <field name="email">cuidador.tito@acuario.com</field>
+        <field name="activo">True</field>
+        <field name="alergia_ids" eval="[(4, ref('alergia_gluten')), (4, ref('alergia_soja'))]"/>
+    </record>
+
+    <!-- Pedidos -->
+    <record id="pedido_001" model="pingu.pedido">
+        <field name="name">PED-001</field>
+        <field name="pinguino_id" ref="pinguino_paco"/>
+        <field name="croqueta_id" ref="croqueta_pescado_clasica"/>
+        <field name="cantidad">3</field>
+        <field name="fecha">2025-01-10</field>
+        <field name="estado">entregado</field>
+    </record>
+
+    <record id="pedido_002" model="pingu.pedido">
+        <field name="name">PED-002</field>
+        <field name="pinguino_id" ref="pinguino_lola"/>
+        <field name="croqueta_id" ref="croqueta_pescado_clasica"/>
+        <field name="cantidad">2</field>
+        <field name="fecha">2025-01-15</field>
+        <field name="estado">confirmado</field>
+    </record>
+
+    <record id="pedido_003" model="pingu.pedido">
+        <field name="name">PED-003</field>
+        <field name="pinguino_id" ref="pinguino_tito"/>
+        <field name="croqueta_id" ref="croqueta_calamar_mixta"/>
+        <field name="cantidad">1</field>
+        <field name="fecha">2025-01-20</field>
+        <field name="estado">borrador</field>
+    </record>
+
+</odoo>

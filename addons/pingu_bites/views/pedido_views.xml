@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Vista lista -->
+    <record id="view_pedido_list" model="ir.ui.view">
+        <field name="name">pingu.pedido.list</field>
+        <field name="model">pingu.pedido</field>
+        <field name="arch" type="xml">
+            <tree string="Pedidos" decoration-danger="not apto"
+                  decoration-success="estado == 'entregado'">
+                <field name="name"/>
+                <field name="pinguino_id"/>
+                <field name="croqueta_id"/>
+                <field name="cantidad"/>
+                <field name="fecha"/>
+                <field name="total"/>
+                <field name="estado"/>
+                <field name="apto"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- Vista formulario con statusbar -->
+    <record id="view_pedido_form" model="ir.ui.view">
+        <field name="name">pingu.pedido.form</field>
+        <field name="model">pingu.pedido</field>
+        <field name="arch" type="xml">
+            <form string="Pedido">
+                <header>
+                    <button name="action_confirmar" string="Confirmar"
+                            type="object"
+                            invisible="estado != 'borrador'"
+                            class="btn-primary"/>
+                    <button name="action_entregar" string="Entregar"
+                            type="object"
+                            invisible="estado != 'confirmado'"
+                            class="btn-primary"/>
+                    <button name="action_cancelar" string="Cancelar"
+                            type="object"
+                            invisible="estado in ['entregado','cancelado']"/>
+                    <field name="estado" widget="statusbar"
+                           statusbar_visible="borrador,confirmado,entregado"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="name"/></h1>
+                    </div>
+                    <group>
+                        <group string="Pedido">
+                            <field name="pinguino_id"/>
+                            <field name="croqueta_id"/>
+                            <field name="cantidad"/>
+                            <field name="fecha"/>
+                        </group>
+                        <group string="Resumen">
+                            <field name="total"/>
+                            <field name="apto"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Búsqueda -->
+    <record id="view_pedido_search" model="ir.ui.view">
+        <field name="name">pingu.pedido.search</field>
+        <field name="model">pingu.pedido</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="pinguino_id"/>
+                <field name="croqueta_id"/>
+                <filter string="Borradores" name="borrador"
+                        domain="[('estado','=','borrador')]"/>
+                <filter string="Confirmados" name="confirmado"
+                        domain="[('estado','=','confirmado')]"/>
+                <filter string="No aptos" name="no_aptos"
+                        domain="[('apto','=',False)]"/>
+                <group expand="0" string="Agrupar por">
+                    <filter string="Estado" name="group_estado"
+                            context="{'group_by': 'estado'}"/>
+                    <filter string="Pingüino" name="group_pinguino"
+                            context="{'group_by': 'pinguino_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- Acción -->
+    <record id="action_pedido" model="ir.actions.act_window">
+        <field name="name">Pedidos</field>
+        <field name="res_model">pingu.pedido</field>
+        <field name="view_mode">tree,form,graph,pivot</field>
+        <field name="search_view_id" ref="view_pedido_search"/>
+    </record>
+
+    <!-- Enlace menú -->
+    <menuitem id="menu_pedidos_item"
+              name="Pedidos"
+              parent="menu_pedidos"
+              action="action_pedido"
+              sequence="10"/>
+
+<!-- Vista gráfica de pedidos -->
+    <record id="view_pedido_graph" model="ir.ui.view">
+        <field name="name">pingu.pedido.graph</field>
+        <field name="model">pingu.pedido</field>
+        <field name="arch" type="xml">
+            <graph string="Pedidos" type="bar">
+                <field name="estado" type="row"/>
+                <field name="total" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <!-- Vista pivot de pedidos -->
+    <record id="view_pedido_pivot" model="ir.ui.view">
+        <field name="name">pingu.pedido.pivot</field>
+        <field name="model">pingu.pedido</field>
+        <field name="arch" type="xml">
+            <pivot string="Análisis de pedidos">
+                <field name="croqueta_id" type="row"/>
+                <field name="estado" type="col"/>
+                <field name="total" type="measure"/>
+                <field name="cantidad" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+</odoo>
