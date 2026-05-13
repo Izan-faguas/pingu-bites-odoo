@@ -12,9 +12,10 @@
     'website': "https://www.pingubites.com",
     'category': 'Sales',
     'version': '17.0.1.0.0',
-    'depends': ['base', 'product', 'stock', 'sale'],
+    'depends': ['base'],
     'data': [
         'security/ir.model.access.csv',
+        'data/sequences.xml', 
         'views/menu.xml',
         'views/alergia_views.xml',
         'views/croqueta_views.xml',

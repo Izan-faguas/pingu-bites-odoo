@@ -12,7 +12,7 @@
                 <field name="peso_gr"/>
                 <field name="precio"/>
                 <field name="num_alergenos"/>
-                <field name="activa"/>
+                <field name="active"/>
             </tree>
         </field>
     </record>
@@ -26,7 +26,7 @@
                 <field name="name"/>
                 <field name="sabor"/>
                 <field name="precio"/>
-                <field name="activa"/>
+                <field name="active"/>
                 <templates>
                     <t t-name="card">
                         <div class="oe_kanban_global_click">
@@ -34,7 +34,7 @@
                             <div>Sabor: <field name="sabor"/></div>
                             <div>Precio: <field name="precio"/>€</div>
                             <div>
-                                <field name="activa" widget="boolean_toggle"/>
+                                <field name="active" widget="boolean_toggle"/>
                                 Disponible
                             </div>
                         </div>
@@ -59,7 +59,7 @@
                             <field name="sabor"/>
                             <field name="peso_gr"/>
                             <field name="precio"/>
-                            <field name="activa"/>
+                            <field name="active"/>
                         </group>
                         <group string="Alérgenos">
                             <field name="alergia_ids" widget="many2many_tags"/>
@@ -84,7 +84,7 @@
                 <field name="name"/>
                 <field name="sabor"/>
                 <filter string="Disponibles" name="activas"
-                        domain="[('activa','=',True)]"/>
+                        domain="[('active','=',True)]"/>
                 <filter string="Sin alérgenos" name="sin_alergenos"
                         domain="[('num_alergenos','=',0)]"/>
                 <group expand="0" string="Agrupar por">

@@ -7,8 +7,13 @@ class Pedido(models.Model):
     _description = 'Pedido de croquetas'
     _order = 'fecha desc'
 
-    name = fields.Char(string='Referencia', required=True, copy=False,
-                       default='Nuevo')
+    name = fields.Char(
+        string='Referencia',
+        required=True,
+        copy=False,
+        readonly=True,
+        default=lambda self: self.env['ir.sequence'].next_by_code('pingu.pedido') or 'Nuevo'
+    )
     pinguino_id = fields.Many2one('pingu.pinguino', string='Pingüino',
                                   required=True, ondelete='cascade')
     croqueta_id = fields.Many2one('pingu.croqueta', string='Croqueta',
@@ -51,7 +56,7 @@ class Pedido(models.Model):
                 if conflicto:
                     rec.apto = False
                     nombres = ', '.join(conflicto.mapped('name'))
-                    rec.aviso_alergia = f'⚠️ Alérgeno detectado: {nombres}'
+                    rec.aviso_alergia = f'Alérgeno detectado: {nombres}'
                 else:
                     rec.apto = True
                     rec.aviso_alergia = '✓ Sin conflictos alérgicos'

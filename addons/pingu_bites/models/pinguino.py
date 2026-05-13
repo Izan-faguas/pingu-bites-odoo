@@ -17,7 +17,7 @@ class Pinguino(models.Model):
     ], string='Especie', required=True, default='emperador')
     edad = fields.Integer(string='Edad (años)')
     peso_kg = fields.Float(string='Peso (kg)')
-    activo = fields.Boolean(string='Activo', default=True)
+    active = fields.Boolean(string='Activo', default=True)
 
     # Cuidador
     cuidador_id = fields.Many2one(
@@ -92,7 +92,7 @@ class Pinguino(models.Model):
 
     @api.depends('alergia_ids')
     def _compute_croquetas_aptas(self):
-        todas = self.env['pingu.croqueta'].search([('activa', '=', True)])
+        todas = self.env['pingu.croqueta'].search([])
         for rec in self:
             aptas = todas.filtered(
                 lambda c: not (c.alergia_ids & rec.alergia_ids)

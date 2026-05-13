@@ -15,7 +15,7 @@ class Croqueta(models.Model):
         ('krill', 'Krill'),
         ('mixto', 'Mixto'),
     ], string='Sabor principal', required=True, default='pescado')
-    activa = fields.Boolean(string='Disponible', default=True)
+    active = fields.Boolean(string='Disponible', default=True)
 
     # Precio base por gramo según sabor (€/gr)
     precio_por_gr = fields.Float(

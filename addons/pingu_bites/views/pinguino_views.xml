@@ -16,7 +16,7 @@
                 <field name="num_pedidos"/>
                 <field name="gasto_total"/>
                 <field name="alto_consumo"/>
-                <field name="activo"/>
+                <field name="active"/>
             </tree>
         </field>
     </record>
@@ -40,7 +40,7 @@
                             <field name="num_pedidos"/>
                             <field name="gasto_total"/>
                             <field name="alto_consumo"/>
-                            <field name="activo"/>
+                            <field name="active"/>
                         </group>
                         <group string="Alergias">
                             <field name="alergia_ids" widget="many2many_tags" nolabel="1"/>
@@ -91,7 +91,7 @@
                 <field name="especie"/>
                 <field name="cuidador_id"/>
                 <filter string="Activos" name="activos"
-                        domain="[('activo','=',True)]"/>
+                        domain="[('active','=',True)]"/>
                 <filter string="Con alergias" name="con_alergias"
                         domain="[('alergia_ids','!=',False)]"/>
                 <group expand="0" string="Agrupar por">

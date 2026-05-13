@@ -27,7 +27,7 @@
         <field name="peso_gr">500</field>
         <field name="precio">4.99</field>
         <field name="descripcion">Nuestra croqueta estrella, elaborada con merluza fresca del Ártico.</field>
-        <field name="activa">True</field>
+        <field name="active">True</field>
     </record>
 
     <record id="croqueta_krill_premium" model="pingu.croqueta">
@@ -36,7 +36,7 @@
         <field name="peso_gr">300</field>
         <field name="precio">7.50</field>
         <field name="descripcion">Elaborada con krill antártico de primera calidad.</field>
-        <field name="activa">True</field>
+        <field name="active">True</field>
         <field name="alergia_ids" eval="[(4, ref('alergia_crustaceos'))]"/>
     </record>
 
@@ -46,7 +46,7 @@
         <field name="peso_gr">400</field>
         <field name="precio">5.75</field>
         <field name="descripcion">Mezcla de calamar y pescado blanco con toque de alga.</field>
-        <field name="activa">True</field>
+        <field name="active">True</field>
     </record>
 
     <record id="croqueta_soja_vegana" model="pingu.croqueta">
@@ -55,7 +55,7 @@
         <field name="peso_gr">350</field>
         <field name="precio">3.99</field>
         <field name="descripcion">Opción vegana para pingüinos con dieta especial.</field>
-        <field name="activa">True</field>
+        <field name="active">True</field>
         <field name="alergia_ids" eval="[(4, ref('alergia_soja'))]"/>
     </record>
 
@@ -65,8 +65,7 @@
         <field name="especie">emperador</field>
         <field name="edad">5</field>
         <field name="peso_kg">23.5</field>
-        <field name="email">cuidador.paco@zoo.com</field>
-        <field name="activo">True</field>
+        <field name="active">True</field>
     </record>
 
     <record id="pinguino_lola" model="pingu.pinguino">
@@ -74,8 +73,7 @@
         <field name="especie">africano</field>
         <field name="edad">3</field>
         <field name="peso_kg">3.2</field>
-        <field name="email">cuidador.lola@zoo.com</field>
-        <field name="activo">True</field>
+        <field name="active">True</field>
         <field name="alergia_ids" eval="[(4, ref('alergia_crustaceos'))]"/>
     </record>
 
@@ -84,8 +82,7 @@
         <field name="especie">azul</field>
         <field name="edad">7</field>
         <field name="peso_kg">1.8</field>
-        <field name="email">cuidador.tito@acuario.com</field>
-        <field name="activo">True</field>
+        <field name="active">True</field>
         <field name="alergia_ids" eval="[(4, ref('alergia_gluten')), (4, ref('alergia_soja'))]"/>
     </record>
 
