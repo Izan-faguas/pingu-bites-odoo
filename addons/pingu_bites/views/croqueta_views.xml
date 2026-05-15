@@ -28,7 +28,7 @@
                 <field name="precio"/>
                 <field name="active"/>
                 <templates>
-                    <t t-name="card">
+                    <t t-name="kanban-box">
                         <div class="oe_kanban_global_click">
                             <strong><field name="name"/></strong>
                             <div>Sabor: <field name="sabor"/></div>
@@ -103,7 +103,7 @@
         <field name="search_view_id" ref="view_croqueta_search"/>
     </record>
 
-    <!-- Enlace menú -->
+    <!-- Menú -->
     <menuitem id="menu_croquetas_item"
               name="Croquetas"
               parent="menu_croquetas"

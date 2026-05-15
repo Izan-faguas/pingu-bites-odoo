@@ -16,13 +16,14 @@
     'data': [
         'security/ir.model.access.csv',
         'data/sequences.xml', 
-        'views/menu.xml',
         'views/alergia_views.xml',
         'views/croqueta_views.xml',
         'views/pinguino_views.xml',
         'views/pedido_views.xml',
         'views/res_partner_views.xml',
         'report/pinguino_report.xml',
+        'views/menu.xml',
+
     ],
     'demo': [
         'data/demo_data.xml',

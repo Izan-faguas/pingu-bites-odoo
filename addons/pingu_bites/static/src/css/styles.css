@@ -1,4 +1,3 @@
-
 /* ── Variables de color ── */
 :root {
     --pb-primary:   #1a6e8e;
@@ -15,7 +14,6 @@
     background-color: var(--pb-primary) !important;
 }
 
-/* Texto en la barra superior: blanco */
 .o_main_navbar .o_menu_brand,
 .o_main_navbar > ul > li > a,
 .o_main_navbar .o_nav_entry {
@@ -23,7 +21,6 @@
     font-weight: 600;
 }
 
-/* Menú desplegable: fondo blanco, texto oscuro */
 .o_menu_sections .o_nav_entry,
 .o_menu_sections a,
 .o_menu_sections span,
@@ -34,12 +31,6 @@
     font-weight: 500;
 }
 
-/* Hover en ítems del desplegable */
-.o_menu_sections .o_dropdown_menu a:hover,
-.o_menu_sections .o_nav_entry:hover {
-    background-color: var(--pb-light) !important;
-    color: var(--pb-primary) !important;
-}
 /* ── Fondo general de la app ── */
 .o_action_manager,
 .o_content,
@@ -47,7 +38,7 @@
     background-color: #f0f6f9 !important;
 }
 
-/* ── Formularios: fondo blanco con sombra ── */
+/* ── Estructura del Formulario (Hoja) ── */
 .o_form_view .o_form_sheet_bg {
     background-color: #e4eef3 !important;
 }
@@ -58,117 +49,111 @@
     border-radius: 10px !important;
     box-shadow: 0 4px 16px rgba(26, 110, 142, 0.12) !important;
     padding: 28px !important;
+    max-width: 98% !important; 
+    width: 98% !important;
+    margin: 15px auto !important;
 }
 
-/* ── Grupos dentro del formulario ── */
+/* ── CORRECCIÓN DE CAMPOS Y GRUPOS (Para que ocupen el 100%) ── */
 .o_form_view .o_group {
     background-color: #f7fbfd !important;
     border: 1px solid var(--pb-border) !important;
     border-radius: 8px !important;
-    padding: 12px 16px !important;
-    margin-bottom: 12px !important;
+    padding: 15px !important;
+    margin-bottom: 15px !important;
+    display: block !important;
 }
 
+.o_form_view .o_inner_group {
+    display: block !important;
+    width: 100% !important;
+}
+
+.o_form_view .o_inner_group > tbody {
+    display: block !important;
+    width: 100% !important;
+}
+
+.o_form_view .o_inner_group > tbody > tr {
+    display: flex !important;
+    flex-direction: column !important; /* Etiqueta arriba, input abajo */
+    width: 100% !important;
+    margin-bottom: 10px !important;
+}
+
+.o_form_view .o_inner_group > tbody > tr > td {
+    display: block !important;
+    width: 100% !important; /* Fuerza el ancho total */
+    padding: 0 !important;
+}
+
+/* Etiquetas */
 .o_form_view .o_group .o_form_label {
     color: var(--pb-dark) !important;
     font-weight: 600 !important;
+    margin-bottom: 5px !important;
+    width: 100% !important;
+    text-align: left !important;
 }
 
-/* ── Campos de texto e inputs visibles ── */
+/* ── Estilo de Inputs, Selects y Textareas ── */
+.o_form_view .o_field_widget {
+    width: 100% !important;
+    margin-bottom: 5px !important;
+}
+
 .o_form_view .o_field_widget input,
 .o_form_view .o_field_widget textarea,
-.o_form_view .o_field_widget select {
+.o_form_view .o_field_widget select,
+.o_form_view .o_field_widget .o_input {
     background-color: #ffffff !important;
     border: 1px solid #a8cdd8 !important;
     border-radius: 5px !important;
     color: #1a1a2e !important;
-    padding: 5px 8px !important;
+    padding: 8px !important;
+    width: 100% !important; /* Ocupa todo el espacio del TD */
+    box-sizing: border-box !important;
+    min-height: 35px;
 }
 
-.o_form_view .o_field_widget input:focus,
-.o_form_view .o_field_widget textarea:focus {
-    border-color: var(--pb-primary) !important;
-    box-shadow: 0 0 0 2px rgba(26,110,142,0.2) !important;
-    outline: none !important;
+/* Área de Descripción específica */
+.o_form_view .o_field_text textarea {
+    min-height: 120px !important;
+    resize: vertical !important;
 }
 
-/* ── Título del formulario ── */
+/* ── TABLA DE PINGÜINOS (One2many / Many2many) ── */
+.o_form_view .o_notebook {
+    width: 100% !important;
+    margin-top: 25px !important;
+}
+
+.o_form_view .o_list_view {
+    width: 100% !important;
+    display: table !important; /* Restauramos comportamiento de tabla para que las columnas se alineen */
+}
+
+.o_list_table {
+    width: 100% !important;
+}
+
+.o_list_view thead th {
+    background-color: var(--pb-primary) !important;
+    color: var(--pb-white) !important;
+    padding: 10px !important;
+}
+
+/* ── Título del Formulario ── */
 .o_form_view .oe_title h1,
 .o_form_view .oe_title h1 input {
     color: var(--pb-primary) !important;
     font-weight: 700 !important;
-    background-color: transparent !important;
-    border: none !important;
+    width: 100% !important;
     border-bottom: 2px solid var(--pb-border) !important;
-    border-radius: 0 !important;
-    padding-bottom: 6px !important;
-}
-
-/* ── Notebook (pestañas) ── */
-.o_form_view .o_notebook .nav-link {
-    color: var(--pb-primary) !important;
-    font-weight: 600;
-    border-radius: 6px 6px 0 0;
-}
-.o_form_view .o_notebook .nav-link.active {
-    background-color: var(--pb-primary) !important;
-    color: var(--pb-white) !important;
-}
-
-/* ── Vistas lista ── */
-.o_list_view thead th {
-    background-color: var(--pb-primary) !important;
-    color: var(--pb-white) !important;
-    font-weight: 600;
-}
-.o_list_view tbody tr:nth-child(even) {
-    background-color: #f0f8fc !important;
-}
-.o_list_view tbody tr:hover {
-    background-color: #d8edf5 !important;
-}
-
-/* ── Kanban ── */
-.o_kanban_record {
-    background-color: var(--pb-white) !important;
-    border-left: 4px solid var(--pb-primary) !important;
-    border-radius: 8px !important;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.08) !important;
-    padding: 12px !important;
-}
-.o_kanban_record strong {
-    color: var(--pb-primary);
-    font-size: 1.05em;
 }
 
 /* ── Botones ── */
 .btn-primary {
     background-color: var(--pb-primary) !important;
     border-color: var(--pb-dark) !important;
-    color: var(--pb-white) !important;
-}
-.btn-primary:hover {
-    background-color: var(--pb-dark) !important;
-}
-
-/* ── Statusbar ── */
-.o_statusbar_status button.o_arrow_button_current {
-    background-color: var(--pb-primary) !important;
-    border-color: var(--pb-primary) !important;
-    color: var(--pb-white) !important;
-}
-
-/* ── Filas con colores según estado ── */
-.o_list_view .o_data_row.text-danger td {
-    background-color: #fdecea !important;
-}
-.o_list_view .o_data_row.text-success td {
-    background-color: #eafaf1 !important;
-}
-
-/* ── Campos de texto grandes (descripción) ── */
-.o_form_view .o_field_text textarea {
-    width: 100% !important;
-    min-height: 120px !important;
-    resize: vertical !important;
 }
